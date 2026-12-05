@@ -1,0 +1,9 @@
+# Veri seti ayrıca indirilir (bkz. README)
+PlantVillage-Dataset/
+data/cache/
+runs/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+_ref/
+

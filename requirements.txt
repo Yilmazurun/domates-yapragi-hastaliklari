@@ -1,0 +1,10 @@
+# torch / torchvision sürümleri birbiriyle eşleşmeli (2.11 <-> 0.26).
+# CUDA'lı kurulum için: pip install torch torchvision --index-url https://download.pytorch.org/whl/cu130
+torch>=2.4
+torchvision>=0.19
+numpy
+pillow
+scikit-learn
+matplotlib
+pandas
+tensorboard
