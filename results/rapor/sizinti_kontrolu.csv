@@ -1,0 +1,13 @@
+yapilandirma,sinif,n_kayitli,n_kayitsiz,dogruluk_kayitli,dogruluk_kayitsiz,fark
+cnn_color,Erken yanıklık,148,1,0.9595,1.0,0.0405
+cnn_color,Geç yanıklık,136,147,0.9387,0.9728,0.0341
+cnn_color,Septoria,144,121,0.9861,1.0,0.0139
+cnn_color,YLCV,396,407,0.9958,0.9943,-0.0015
+cnn_color,Sağlıklı,152,83,1.0,1.0,0.0
+cnn_color,Karma sınıflar toplamı,976,759,0.9816,0.9917,0.0101
+resnet18-yok_color,Erken yanıklık,148,1,0.9595,1.0,0.0405
+resnet18-yok_color,Geç yanıklık,136,147,0.9779,1.0,0.0221
+resnet18-yok_color,Septoria,144,121,0.9977,1.0,0.0023
+resnet18-yok_color,YLCV,396,407,1.0,1.0,0.0
+resnet18-yok_color,Sağlıklı,152,83,1.0,1.0,0.0
+resnet18-yok_color,Karma sınıflar toplamı,976,759,0.9904,1.0,0.0096

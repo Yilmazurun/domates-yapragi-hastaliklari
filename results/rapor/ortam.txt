@@ -1,0 +1,4 @@
+Python 3.13.9 | Windows 10
+torch 2.11.0+cu130 (CUDA 13.0) | torchvision 0.26.0+cu130
+scikit-learn 1.7.2 | numpy 2.3.5 | pandas 2.3.3
+GPU: NVIDIA GeForce GTX 1650
