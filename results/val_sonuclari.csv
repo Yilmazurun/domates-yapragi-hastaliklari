@@ -1,0 +1,4 @@
+ad,yapilandirma,model,dondurma,egitim_surum,test_surum,artirma,sinif_agirlikli,tohum,macro_f1,balanced_acc,accuracy
+cnn_color_s42,cnn_color,cnn,-,color,color,True,False,42,0.9754898352089262,0.9784504181275342,0.9827586206896551
+cnn_color_s42,cnn_color,cnn,-,color,segmented,True,False,42,0.07711725354949978,0.14616397723440802,0.15994130594277328
+cogunluk,cogunluk,cogunluk,-,color,color,-,-,-,0.04550864267497875,0.1,0.2945707997065297

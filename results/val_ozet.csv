@@ -1,0 +1,4 @@
+yapilandirma,egitim_surum,test_surum,macro_f1_mean,macro_f1_std,balanced_acc_mean,balanced_acc_std,accuracy_mean,accuracy_std,n_tohum
+cnn_color,color,color,0.9755,,0.9785,,0.9828,,1
+cnn_color,color,segmented,0.0771,,0.1462,,0.1599,,1
+cogunluk,color,color,0.0455,,0.1,,0.2946,,1
