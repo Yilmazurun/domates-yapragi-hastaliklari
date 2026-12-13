@@ -1,0 +1,121 @@
+yapilandirma,katman,test_surum,sinif,enerji_orani,alan_orani
+cnn_color,son_blok,color,Bakteriyel leke,0.646,0.4665
+cnn_color,son_blok,color,Erken yanıklık,0.598,0.4308
+cnn_color,son_blok,color,Geç yanıklık,0.4809,0.3412
+cnn_color,son_blok,color,Yaprak küfü,0.4407,0.3533
+cnn_color,son_blok,color,Septoria,0.5631,0.3834
+cnn_color,son_blok,color,Örümcek akarı,0.4012,0.336
+cnn_color,son_blok,color,Hedef leke,0.6068,0.4434
+cnn_color,son_blok,color,YLCV,0.6064,0.4072
+cnn_color,son_blok,color,Mozaik,0.2805,0.2692
+cnn_color,son_blok,color,Sağlıklı,0.4533,0.4214
+cnn_color,son_blok,segmented,Bakteriyel leke,0.2623,0.4665
+cnn_color,son_blok,segmented,Erken yanıklık,0.3514,0.4308
+cnn_color,son_blok,segmented,Geç yanıklık,0.3029,0.3412
+cnn_color,son_blok,segmented,Yaprak küfü,0.1902,0.3533
+cnn_color,son_blok,segmented,Septoria,0.1835,0.3834
+cnn_color,son_blok,segmented,Örümcek akarı,0.1325,0.336
+cnn_color,son_blok,segmented,Hedef leke,0.1799,0.4434
+cnn_color,son_blok,segmented,YLCV,0.2373,0.4072
+cnn_color,son_blok,segmented,Mozaik,0.1057,0.2692
+cnn_color,son_blok,segmented,Sağlıklı,0.1987,0.4214
+cnn_segmented,son_blok,color,Bakteriyel leke,0.6086,0.4665
+cnn_segmented,son_blok,color,Erken yanıklık,0.4073,0.4308
+cnn_segmented,son_blok,color,Geç yanıklık,0.3215,0.3412
+cnn_segmented,son_blok,color,Yaprak küfü,0.2976,0.3533
+cnn_segmented,son_blok,color,Septoria,0.3048,0.3834
+cnn_segmented,son_blok,color,Örümcek akarı,0.2348,0.336
+cnn_segmented,son_blok,color,Hedef leke,0.3525,0.4434
+cnn_segmented,son_blok,color,YLCV,0.4422,0.4072
+cnn_segmented,son_blok,color,Mozaik,0.191,0.2692
+cnn_segmented,son_blok,color,Sağlıklı,0.4371,0.4214
+cnn_segmented,son_blok,segmented,Bakteriyel leke,0.7911,0.4665
+cnn_segmented,son_blok,segmented,Erken yanıklık,0.7436,0.4308
+cnn_segmented,son_blok,segmented,Geç yanıklık,0.5769,0.3412
+cnn_segmented,son_blok,segmented,Yaprak küfü,0.6768,0.3533
+cnn_segmented,son_blok,segmented,Septoria,0.7575,0.3834
+cnn_segmented,son_blok,segmented,Örümcek akarı,0.7425,0.336
+cnn_segmented,son_blok,segmented,Hedef leke,0.8482,0.4434
+cnn_segmented,son_blok,segmented,YLCV,0.7315,0.4072
+cnn_segmented,son_blok,segmented,Mozaik,0.586,0.2692
+cnn_segmented,son_blok,segmented,Sağlıklı,0.7313,0.4214
+resnet18-yok_color,layer4,color,Bakteriyel leke,0.5419,0.4665
+resnet18-yok_color,layer4,color,Erken yanıklık,0.5157,0.4308
+resnet18-yok_color,layer4,color,Geç yanıklık,0.4102,0.3412
+resnet18-yok_color,layer4,color,Yaprak küfü,0.431,0.3533
+resnet18-yok_color,layer4,color,Septoria,0.458,0.3834
+resnet18-yok_color,layer4,color,Örümcek akarı,0.4215,0.336
+resnet18-yok_color,layer4,color,Hedef leke,0.5357,0.4434
+resnet18-yok_color,layer4,color,YLCV,0.476,0.4072
+resnet18-yok_color,layer4,color,Mozaik,0.3558,0.2692
+resnet18-yok_color,layer4,color,Sağlıklı,0.5046,0.4214
+resnet18-yok_color,layer4,segmented,Bakteriyel leke,0.5332,0.4665
+resnet18-yok_color,layer4,segmented,Erken yanıklık,0.5136,0.4308
+resnet18-yok_color,layer4,segmented,Geç yanıklık,0.4026,0.3412
+resnet18-yok_color,layer4,segmented,Yaprak küfü,0.4077,0.3533
+resnet18-yok_color,layer4,segmented,Septoria,0.4487,0.3834
+resnet18-yok_color,layer4,segmented,Örümcek akarı,0.4225,0.336
+resnet18-yok_color,layer4,segmented,Hedef leke,0.5237,0.4434
+resnet18-yok_color,layer4,segmented,YLCV,0.4896,0.4072
+resnet18-yok_color,layer4,segmented,Mozaik,0.3348,0.2692
+resnet18-yok_color,layer4,segmented,Sağlıklı,0.4948,0.4214
+resnet18-yok_color,layer3,color,Bakteriyel leke,0.4811,0.4665
+resnet18-yok_color,layer3,color,Erken yanıklık,0.579,0.4308
+resnet18-yok_color,layer3,color,Geç yanıklık,0.4876,0.3412
+resnet18-yok_color,layer3,color,Yaprak küfü,0.4607,0.3533
+resnet18-yok_color,layer3,color,Septoria,0.4147,0.3834
+resnet18-yok_color,layer3,color,Örümcek akarı,0.5059,0.336
+resnet18-yok_color,layer3,color,Hedef leke,0.5936,0.4434
+resnet18-yok_color,layer3,color,YLCV,0.6829,0.4072
+resnet18-yok_color,layer3,color,Mozaik,0.3947,0.2692
+resnet18-yok_color,layer3,color,Sağlıklı,0.4202,0.4214
+resnet18-yok_color,layer3,segmented,Bakteriyel leke,0.3527,0.4665
+resnet18-yok_color,layer3,segmented,Erken yanıklık,0.5328,0.4308
+resnet18-yok_color,layer3,segmented,Geç yanıklık,0.4959,0.3412
+resnet18-yok_color,layer3,segmented,Yaprak küfü,0.2325,0.3533
+resnet18-yok_color,layer3,segmented,Septoria,0.3229,0.3834
+resnet18-yok_color,layer3,segmented,Örümcek akarı,0.3352,0.336
+resnet18-yok_color,layer3,segmented,Hedef leke,0.3305,0.4434
+resnet18-yok_color,layer3,segmented,YLCV,0.5611,0.4072
+resnet18-yok_color,layer3,segmented,Mozaik,0.1194,0.2692
+resnet18-yok_color,layer3,segmented,Sağlıklı,0.2443,0.4214
+resnet18-yok_segmented,layer4,color,Bakteriyel leke,0.5555,0.4665
+resnet18-yok_segmented,layer4,color,Erken yanıklık,0.5263,0.4308
+resnet18-yok_segmented,layer4,color,Geç yanıklık,0.4199,0.3412
+resnet18-yok_segmented,layer4,color,Yaprak küfü,0.4316,0.3533
+resnet18-yok_segmented,layer4,color,Septoria,0.4714,0.3834
+resnet18-yok_segmented,layer4,color,Örümcek akarı,0.435,0.336
+resnet18-yok_segmented,layer4,color,Hedef leke,0.5508,0.4434
+resnet18-yok_segmented,layer4,color,YLCV,0.4913,0.4072
+resnet18-yok_segmented,layer4,color,Mozaik,0.3715,0.2692
+resnet18-yok_segmented,layer4,color,Sağlıklı,0.5272,0.4214
+resnet18-yok_segmented,layer4,segmented,Bakteriyel leke,0.5592,0.4665
+resnet18-yok_segmented,layer4,segmented,Erken yanıklık,0.533,0.4308
+resnet18-yok_segmented,layer4,segmented,Geç yanıklık,0.4209,0.3412
+resnet18-yok_segmented,layer4,segmented,Yaprak küfü,0.4433,0.3533
+resnet18-yok_segmented,layer4,segmented,Septoria,0.4726,0.3834
+resnet18-yok_segmented,layer4,segmented,Örümcek akarı,0.4322,0.336
+resnet18-yok_segmented,layer4,segmented,Hedef leke,0.5495,0.4434
+resnet18-yok_segmented,layer4,segmented,YLCV,0.4848,0.4072
+resnet18-yok_segmented,layer4,segmented,Mozaik,0.3696,0.2692
+resnet18-yok_segmented,layer4,segmented,Sağlıklı,0.5235,0.4214
+resnet18-yok_segmented,layer3,color,Bakteriyel leke,0.46,0.4665
+resnet18-yok_segmented,layer3,color,Erken yanıklık,0.4591,0.4308
+resnet18-yok_segmented,layer3,color,Geç yanıklık,0.4177,0.3412
+resnet18-yok_segmented,layer3,color,Yaprak küfü,0.5045,0.3533
+resnet18-yok_segmented,layer3,color,Septoria,0.5072,0.3834
+resnet18-yok_segmented,layer3,color,Örümcek akarı,0.7081,0.336
+resnet18-yok_segmented,layer3,color,Hedef leke,0.6255,0.4434
+resnet18-yok_segmented,layer3,color,YLCV,0.7536,0.4072
+resnet18-yok_segmented,layer3,color,Mozaik,0.6742,0.2692
+resnet18-yok_segmented,layer3,color,Sağlıklı,0.6611,0.4214
+resnet18-yok_segmented,layer3,segmented,Bakteriyel leke,0.6321,0.4665
+resnet18-yok_segmented,layer3,segmented,Erken yanıklık,0.6896,0.4308
+resnet18-yok_segmented,layer3,segmented,Geç yanıklık,0.5438,0.3412
+resnet18-yok_segmented,layer3,segmented,Yaprak küfü,0.652,0.3533
+resnet18-yok_segmented,layer3,segmented,Septoria,0.6821,0.3834
+resnet18-yok_segmented,layer3,segmented,Örümcek akarı,0.7147,0.336
+resnet18-yok_segmented,layer3,segmented,Hedef leke,0.708,0.4434
+resnet18-yok_segmented,layer3,segmented,YLCV,0.7346,0.4072
+resnet18-yok_segmented,layer3,segmented,Mozaik,0.7082,0.2692
+resnet18-yok_segmented,layer3,segmented,Sağlıklı,0.6864,0.4214

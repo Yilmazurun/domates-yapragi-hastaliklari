@@ -1,0 +1,13 @@
+yapilandirma,katman,egitim_surum,test_surum,enerji_orani_mean,enerji_orani_std,enerji_orani_dogru_mean,enerji_orani_dogru_std,enerji_orani_yanlis_mean,enerji_orani_yanlis_std,odak_katsayisi_mean,odak_katsayisi_std,dogruluk_mean,dogruluk_std
+cnn_color,son_blok,color,color,0.5458,0.0109,0.5481,0.0113,0.419,0.006,1.3712,0.0276,0.9821,0.0024
+cnn_color,son_blok,color,segmented,0.2256,0.0361,0.4456,0.0754,0.185,0.0248,0.5667,0.0906,0.1535,0.0173
+cnn_segmented,son_blok,segmented,color,0.3946,0.0934,0.5518,0.0978,0.2651,0.0788,0.9914,0.2346,0.4529,0.0475
+cnn_segmented,son_blok,segmented,segmented,0.7297,0.0112,0.7309,0.0109,0.6978,0.0243,1.833,0.028,0.9622,0.0055
+resnet18-yok_color,layer4,color,color,0.4745,0.0022,0.4742,0.0022,0.5156,0.02,1.1921,0.0055,0.9921,0.0014
+resnet18-yok_color,layer4,color,segmented,0.4724,0.005,0.4952,0.0031,0.4581,0.0043,1.1868,0.0126,0.3797,0.0901
+resnet18-yok_color,layer3,color,color,0.5435,0.0248,0.5436,0.0249,0.5427,0.1161,1.3653,0.0623,0.9921,0.0014
+resnet18-yok_color,layer3,color,segmented,0.4129,0.0509,0.7527,0.0369,0.202,0.0101,1.0374,0.1278,0.3797,0.0901
+resnet18-yok_segmented,layer4,segmented,color,0.4883,0.0038,0.4943,0.0014,0.4665,0.0124,1.2267,0.0095,0.8008,0.0663
+resnet18-yok_segmented,layer4,segmented,segmented,0.4873,0.0009,0.4865,0.001,0.5417,0.0131,1.2242,0.0022,0.9853,0.0012
+resnet18-yok_segmented,layer3,segmented,color,0.607,0.048,0.6842,0.0082,0.3176,0.1015,1.525,0.1207,0.8008,0.0663
+resnet18-yok_segmented,layer3,segmented,segmented,0.6821,0.035,0.6829,0.0348,0.6257,0.0522,1.7136,0.0877,0.9853,0.0012
