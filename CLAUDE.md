@@ -87,8 +87,11 @@ src/
   metrics.py    # makro-F1, dengeli doğruluk, sınıf başına P/R/F1, karmaşıklık (hazır)
   train.py      # tek deney: --model --dondurma --surum --tohum --artirmasiz
                 #            --sinif-agirlikli --hizli                         (hazır)
-  evaluate.py   # test kümesinde değerlendirme (en sonda)
-  gradcam.py    # Grad-CAM + yaprak maskesi örtüşme oranı
+  run_experiments.py # deney gruplarını sırayla çalıştırır                     (hazır)
+  evaluate.py   # test kümesinde değerlendirme (en sonda)                      (hazır, test 1 kez çalıştı)
+  gradcam.py    # Grad-CAM + yaprak maskesi örtüşme oranı (ResNet: layer4+layer3) (hazır)
+  rapor.py      # rapor figürleri/tabloları, sızıntı kontrolü -> results/rapor/ (hazır)
+RAPOR_TASLAGI.md  # rapor taslağı (öneri formu yapısında)
 notebooks/  runs/ (her çalıştırma)  results/ (rapor tabloları)
 ```
 Çalıştırma: proje kökünden `python src/<dosya>.py`.
