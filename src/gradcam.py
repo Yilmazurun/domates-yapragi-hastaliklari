@@ -26,6 +26,8 @@ Girdi : runs/<ad>/best.pt, data/splits.csv, data/cache/{color,segmented}_128.npy
 Katman: CNN'de son evrişim bloğu; ResNet'te layer4 (ana) ve layer3 (duyarlılık analizi, bkz. hedef_katman).
   ornekler_renkli.png     her sınıftan 1 test görüntüsü x 6 (model, katman) ısı haritası (tohum 42)
   ornekler_segmente.png   aynısı segmente girdiyle
+  dogru_yanlis_<model>.png  her sınıftan 5 DOĞRU + 5 YANLIŞ sınıflanan test görüntüsü (renkli girdi, tohum 42)
+  karisan_ciftler.png     en çok karışan 3 sınıf çiftinin yanlış örnekleri, iki modelin haritasıyla
 Kullanım (proje kökünden):  python src/gradcam.py         (~birkaç dakika, eğitim yok)
 """
 import os
@@ -57,6 +59,9 @@ YAPILANDIRMALAR = [
     ("resnet18-yok_color", "resnet18", "color"),
     ("resnet18-yok_segmented", "resnet18", "segmented"),
 ]
+# Ayrıntılı figürler (5 doğru + 5 yanlış, karışan çiftler) için tüm test haritası saklanacak modeller.
+# ResNet'te layer3: layer4'ün 4x4 haritası tek tip leke verdiği için görsel incelemede bilgi taşımıyor.
+DETAY = ["cnn_color [son_blok]", "resnet18-yok_color [layer3]"]
 MASKE_ESIGI = 20   # segmente görüntüde max(R,G,B) > 20 ise yaprak. Tam 0 değil: JPEG gürültüsü ve
                    # 128'e küçültmede kenarlarda oluşan koyu geçiş pikselleri arka plan sayılsın diye.
 
@@ -205,6 +210,85 @@ def ornek_figuru_ciz(goruntuler, maskeler, haritalar, oranlar, tahminler, etiket
 
 
 # =============================================================================
+# izgara_ciz  ->  GENEL AMAÇLI ISI HARİTASI IZGARASI
+#   hucreler[i][j] = (goruntu, maske, harita, alt_baslik)  veya  None (boş bırak)
+#   Örn. 10 satır (sınıf) x 10 sütun (5 doğru + 5 yanlış) figürü bununla çizilir.
+# =============================================================================
+def izgara_ciz(hucreler, satir_adlari, baslik, yol, sutun_adlari=None):
+    n_s, n_k = len(hucreler), max(len(r) for r in hucreler)
+    fig, eksen = plt.subplots(n_s, n_k, figsize=(1.7 * n_k, 1.85 * n_s), squeeze=False)
+    for i, satir in enumerate(hucreler):
+        for j in range(n_k):
+            ax = eksen[i, j]
+            ax.set_xticks([]); ax.set_yticks([])
+            hucre = satir[j] if j < len(satir) else None
+            if hucre is None:
+                ax.axis("off")
+                continue
+            goruntu, maske, harita, alt = hucre
+            ax.imshow(goruntu)
+            ax.imshow(harita / (harita.max() + 1e-8), cmap="jet", alpha=0.45, vmin=0, vmax=1)
+            ax.contour(maske, levels=[0.5], colors="white", linewidths=0.5)
+            ax.set_title(alt, fontsize=6)
+        eksen[i, 0].axis("on"); eksen[i, 0].set_xticks([]); eksen[i, 0].set_yticks([])
+        eksen[i, 0].set_ylabel(satir_adlari[i], fontsize=7)
+        if sutun_adlari and i == 0:
+            for j, ad in enumerate(sutun_adlari):
+                eksen[0, j].set_title(f"{ad}\n{eksen[0, j].get_title()}", fontsize=6)
+    fig.suptitle(baslik, fontsize=10)
+    fig.tight_layout(rect=(0, 0, 1, 0.98))
+    fig.savefig(yol, dpi=100)
+    plt.close(fig)
+
+
+# =============================================================================
+# detay_figurleri  ->  ÖNERİDEKİ B10 İNCELEMELERİ
+#   (a) Her sınıftan ilk 5 DOĞRU ve ilk 5 YANLIŞ sınıflanan test görüntüsü (sabit seçim,
+#       rastgele değil). Az hata yapılan sınıflarda 5'ten az yanlış olabilir -> boş hücre.
+#   (b) CNN'in (tohum 42) en çok karıştırdığı 3 (gerçek -> tahmin) çifti: her çiftten en fazla
+#       4 yanlış örnek; her örnek iki modelin haritasıyla yan yana (CNN | ResNet layer3).
+#   Girdi: tam = {anahtar: (haritalar, tahminler, oranlar)}  (renkli test girdisi, tohum 42)
+# =============================================================================
+def detay_figurleri(tam, etiketler, goruntuler, maskeler):
+    for anahtar in DETAY:
+        harita, tahmin, oran = tam[anahtar]
+        hucreler = []
+        for c in range(10):
+            sinif = np.flatnonzero(etiketler == c)
+            dogru = sinif[tahmin[sinif] == c][:5]
+            yanlis = sinif[tahmin[sinif] != c][:5]
+            satir = [(goruntuler[k], maskeler[k], harita[k], f"doğru | {oran[k]:.2f}") for k in dogru]
+            satir += [None] * (5 - len(satir))
+            satir += [(goruntuler[k], maskeler[k], harita[k],
+                       f"→{SINIF_KISA[tahmin[k]][:10]} | {oran[k]:.2f}") for k in yanlis]
+            hucreler.append(satir)
+        dosya = "dogru_yanlis_" + anahtar.split(" ")[0] + ".png"
+        izgara_ciz(hucreler, SINIF_KISA,
+                   f"{anahtar} — sol 5: doğru, sağ 5: yanlış (→ tahmin) | sayı: yaprak içi oran",
+                   CIKTI / dosya)
+
+    # (b) en çok karışan çiftler (CNN'e göre)
+    cnn_tahmin = tam[DETAY[0]][1]
+    yanlis = etiketler != cnn_tahmin
+    ciftler = pd.Series(list(zip(etiketler[yanlis], cnn_tahmin[yanlis]))).value_counts().head(3)
+    hucreler, adlar = [], []
+    for (g, t), adet in ciftler.items():
+        orn = np.flatnonzero((etiketler == g) & (cnn_tahmin == t))[:4]
+        satir = []
+        for k in orn:
+            for anahtar in DETAY:
+                h, tah, o = tam[anahtar]
+                kisa = "CNN" if anahtar.startswith("cnn") else "ResNet"
+                satir.append((goruntuler[k], maskeler[k], h[k],
+                              f"{kisa}: →{SINIF_KISA[tah[k]][:10]} | {o[k]:.2f}"))
+        hucreler.append(satir)
+        adlar.append(f"{SINIF_KISA[g]}\n→ {SINIF_KISA[t]}\n({adet} hata)")
+    izgara_ciz(hucreler, adlar, "CNN'in en çok karıştırdığı çiftler (renkli test, tohum 42) — "
+               "her örnek: CNN | ResNet-layer3", CIKTI / "karisan_ciftler.png")
+    return ciftler
+
+
+# =============================================================================
 # main  ->  4 YAPILANDIRMA x 3 TOHUM x (KATMAN) x 2 TEST SÜRÜMÜ
 #   1) Test maskelerini yükle, yaprak alan oranını hesapla (şans düzeyi).
 #   2) Her modelde her test sürümü için Grad-CAM -> görüntü başına oran.
@@ -225,6 +309,7 @@ def main():
     ornek_harita = {s: {} for s in ("color", "segmented")}
     ornek_oran = {s: {} for s in ("color", "segmented")}
     ornek_tahmin = {s: {} for s in ("color", "segmented")}
+    tam = {}   # DETAY modellerinin tüm renkli test haritaları (tohum 42)
 
     satirlar, sinif_satirlari = [], []
     for ad, tur, egitim_surum in YAPILANDIRMALAR:
@@ -259,6 +344,8 @@ def main():
                     ornek_harita[test_surum][anahtar] = harita[ornek]
                     ornek_oran[test_surum][anahtar] = oran[ornek]
                     ornek_tahmin[test_surum][anahtar] = tahmin[ornek]
+                    if test_surum == "color" and anahtar in DETAY:
+                        tam[anahtar] = (harita.astype(np.float16), tahmin, oran)
                 print(f"  {klasor.name:28s} {katman:8s} test={test_surum:9s} yaprak içi {np.nanmean(oran):.3f} "
                       f"(odak {np.nanmean(oran) / alan.mean():.2f})", flush=True)
             del model
@@ -287,6 +374,11 @@ def main():
         ornek_figuru_ciz(goruntuler, maskeler[ornek], ornek_harita[test_surum], ornek_oran[test_surum],
                          ornek_tahmin[test_surum], test.etiketler[ornek],
                          f"Grad-CAM — {baslik} (tohum 42). Beyaz çizgi: yaprak sınırı", CIKTI / dosya)
+    renkli = np.asarray(np.load(CACHE / "color_128.npy", mmap_mode="r")[test.indeksler])
+    ciftler = detay_figurleri(tam, test.etiketler, renkli, maskeler)
+    print("\nCNN'in en çok karıştırdığı çiftler (gerçek, tahmin): adet")
+    for (g, t), adet in ciftler.items():
+        print(f"  {SINIF_KISA[g]} -> {SINIF_KISA[t]}: {adet}")
     print(f"Kaydedildi: {CIKTI}")
 
 
